@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Ellen — Um presente</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonte delicada -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Canvas para partículas, pétalas e corações -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <!-- Tela inicial / overlay -->
+    <section id="intro" class="centered full-screen">
+      <div class="intro-card glass">
+        <h2 class="soft">Para a pessoa que mudou minha vida...</h2>
+        <h1 class="name">ELLEN <span class="gold">❤️</span></h1>
+        <p class="quote">
+          Há histórias que são contadas em páginas...<br>
+          A nossa é contada pelo tempo.
+        </p>
+        <button id="open-button" class="cta">❤️ Abrir nossa história</button>
+      </div>
+    </section>
+
+    <!-- Conteúdo principal (inicia oculto até clicar em abrir) -->
+    <section id="content" class="hidden">
+      <header class="site-header">
+        <div class="logo">ELLEN <span class="gold">❤️</span></div>
+      </header>
+
+      <!-- Contador -->
+      <section id="counter-section" class="panel glass">
+        <h3>Desde 04 de agosto de 2018</h3>
+        <div id="counter" class="counter-grid" aria-live="polite">
+          <div><span class="value" id="years">0</span><span class="label">Anos</span></div>
+          <div><span class="value" id="months">0</span><span class="label">Meses</span></div>
+          <div><span class="value" id="days">0</span><span class="label">Dias</span></div>
+          <div><span class="value" id="hours">0</span><span class="label">Horas</span></div>
+          <div><span class="value" id="minutes">0</span><span class="label">Minutos</span></div>
+          <div><span class="value" id="seconds">0</span><span class="label">Segundos</span></div>
+        </div>
+      </section>
+
+      <!-- Carta -->
+      <section id="letter-section" class="panel centered">
+        <article class="letter glass paper">
+          <h4 class="letter-title">Uma carta para você</h4>
+          <div class="letter-content">
+            <p>Meu amor,</p>
+            <p>Desde o dia 04 de agosto de 2018, minha vida mudou de um jeito que eu nunca imaginei.</p>
+            <p>Em meio aos dias felizes e aos dias difíceis, você sempre foi meu porto seguro.</p>
+            <p>O tempo passou, mas existe uma coisa que nunca mudou:</p>
+            <p><em>a certeza de que escolher você foi uma das melhores decisões da minha vida.</em></p>
+            <p>Cada sorriso seu virou uma lembrança que guardo com carinho.</p>
+            <p>Cada abraço me lembra que existe um lugar no mundo onde eu pertenço.</p>
+            <p>Esse contador mostra quanto tempo passou... mas ele nunca vai conseguir medir o tamanho do amor, do carinho e da gratidão que sinto por ter você ao meu lado.</p>
+            <p>Espero que ele continue contando por muitos e muitos anos.</p>
+            <p>Eu te amo, Ellen.</p>
+            <p class="signed">— Com todo o meu amor</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Galeria com frases entre fotos -->
+      <section id="gallery-section" class="panel">
+        <div class="gallery">
+          <!-- Substitua os arquivos em images/ com suas fotos (photo1..photo6) -->
+          <div class="photo" data-src="images/photo1.jpg" data-alt="Foto 1: casal sorrindo" role="img" aria-label="Foto 1: casal sorrindo"></div>
+          <blockquote class="mini-quote">Ainda lembro do frio na barriga.</blockquote>
+
+          <div class="photo" data-src="images/photo2.jpg" data-alt="Foto 2: casal abraçado" role="img" aria-label="Foto 2: casal abraçado"></div>
+          <blockquote class="mini-quote">Cada dia ao seu lado valeu a pena.</blockquote>
+
+          <div class="photo" data-src="images/photo3.jpg" data-alt="Foto 3: de costas caminhando de mãos dadas" role="img" aria-label="Foto 3: de costas caminhando de mãos dadas"></div>
+          <blockquote class="mini-quote">Obrigado por existir.</blockquote>
+
+          <div class="photo" data-src="images/photo4.jpg" data-alt="Foto 4: selfie sorridente" role="img" aria-label="Foto 4: selfie sorridente"></div>
+          <blockquote class="mini-quote">Meu lugar favorito sempre será ao seu lado.</blockquote>
+
+          <div class="photo" data-src="images/photo5.jpg" data-alt="Foto 5: gesto de joinha em ambiente interno" role="img" aria-label="Foto 5: gesto de joinha em ambiente interno"></div>
+
+          <div class="photo" data-src="images/photo6.jpg" data-alt="Foto 6: retrato noturno com iluminação quente" role="img" aria-label="Foto 6: retrato noturno com iluminação quente"></div>
+        </div>
+      </section>
+
+      <!-- Final -->
+      <section id="final-section" class="panel centered glass">
+        <div class="infinite-symbol">∞</div>
+        <h3>Desde 04 de agosto de 2018...<br><span class="gold">...até o infinito.</span></h3>
+        <p class="final-love">Eu te amo, Ellen <span id="final-heart" class="big-heart">❤️</span></p>
+        <p class="hint small">Clique 5 vezes no coração para uma surpresa.</p>
+      </section>
+
+      <footer class="site-footer small">Feito com amor — um presente</footer>
+    </section>
+  </main>
+
+  <!-- Lightbox para galeria -->
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Fechar">✕</button>
+    <img id="lightbox-img" alt="Foto em tela cheia" />
+  </div>
+
+  <!-- Carta secreta (easter egg) -->
+  <div id="secret-letter" class="hidden glass centered" role="dialog" aria-modal="true">
+    <button id="secret-close" class="lightbox-close" aria-label="Fechar">✕</button>
+    <h3>Mensagem secreta</h3>
+    <p>Se você encontrou essa mensagem...</p>
+    <p>significa que explorou cada pedacinho deste presente.</p>
+    <p>Assim como você faz com cada pedacinho do meu coração.</p>
+    <p>Obrigado por ser minha melhor escolha.</p>
+    <p class="signed">Eu amo você.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
